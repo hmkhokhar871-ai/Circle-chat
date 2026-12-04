@@ -1,0 +1,40 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Authenticated, email-verified users can read media inside the app
+    match /{allPaths=**} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidMediaUpload() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource != null
+        && request.resource.size <= 15 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/.*')
+          || request.resource.contentType.matches('video/.*')
+        );
+    }
+
+    match /statuses/{userId}/{fileName} {
+      allow write: if request.auth.uid == userId && isValidMediaUpload();
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow write: if request.auth.uid == userId && isValidMediaUpload();
+    }
+
+    match /groups/{groupId}/{fileName} {
+      allow write: if isValidMediaUpload();
+    }
+
+    match /channels/{channelId}/{fileName} {
+      allow write: if isValidMediaUpload();
+    }
+
+    match /chats/{conversationId}/{fileName} {
+      allow write: if isValidMediaUpload();
+    }
+  }
+}

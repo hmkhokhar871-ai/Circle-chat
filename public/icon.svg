@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#07080F" />
+  <defs>
+    <linearGradient id="cc-orbit-outer" x1="88" y1="88" x2="424" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="52%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="cc-orbit-inner" x1="156" y1="356" x2="356" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="158" stroke="#1E243B" stroke-width="18" />
+  <path
+    d="M367.7 144.3A158 158 0 1 0 367.7 367.7"
+    stroke="url(#cc-orbit-outer)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <path
+    d="M322.5 189.5A94 94 0 1 0 322.5 322.5"
+    stroke="url(#cc-orbit-inner)"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+  <circle cx="348" cy="256" r="22" fill="#22D3EE" />
+</svg>
